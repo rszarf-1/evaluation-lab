@@ -26,7 +26,7 @@ nav button[aria-current]{background:var(--ink);color:white}nav button[aria-curre
 details,.next,footer{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}summary{cursor:pointer;color:var(--green);font-weight:650}summary::marker{color:var(--red)}
 details p,details a{margin-top:10px}details a{display:block;overflow-wrap:anywhere}#refs a{font-size:16px}
 .note,footer,.next p,.tools{font-size:15px;color:var(--muted)}.next p{margin:0;max-width:62ch}.next{padding-top:20px;margin-top:25px;flex-wrap:wrap}.next button{min-width:132px}
-.question{font-weight:600;line-height:1.36}.options{display:grid;gap:8px}
+.question{font-weight:600;line-height:1.36}.options{display:grid;gap:8px;grid-auto-rows:1fr}
 .options button{background:#f1f1e9;text-align:left;font-weight:500;padding:12px;display:grid;grid-template-columns:24px 1fr;gap:6px;font-size:16px}
 .options button span{color:var(--red);font-weight:700}
 .options button:hover{background:#e1e9df}.options button[aria-pressed=true]{color:white;background:#1a5557}.options button[aria-pressed=true] span{color:var(--gold)}

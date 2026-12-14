@@ -20,9 +20,8 @@ function quiz(parent,question,opts,ok,feedback,answer,notify){
  parent.append(el('p','question',question),group,out);
  if(Number.isInteger(answer))select(answer,false)
 }
-quiz($('#retrieval'),'A farmer gains a field. Which detail best tests whether officials still have leverage?',
- ['How large the field is compared with others.','Whether an official can withdraw the right to farm it.','How much the next harvest is worth.'],1,
- ['Size measures a material gain. Identify a decision that could put future access at risk.','A power to withdraw access could change behaviour today. What evidence would show that the official actually used it?','Output can rise under either secure or insecure rights. Find out who decides what happens next.']);
+const reading=lesson.read;
+quiz($('#retrieval'),reading.ask,reading.opts,reading.ok,reading.fb);
 function pauseAll(){all('video').forEach(v=>v.pause())}
 function makePlayer(parent,info,isCore){
  parent.replaceChildren();
@@ -106,7 +105,8 @@ function pickCase(i){
  $('#refs').replaceChildren();for(const [title,href] of a.refs){
    const l=el('a','',title+' ↗');l.href=href;l.target='_blank';l.rel='noopener noreferrer';$('#refs').append(l)
  }
- quiz($('#casequestion'),a.ask,a.opts,a.ok,a.fb,picks[a.id],j=>picks[a.id]=j);
+ $('#readmore').hidden=!Number.isInteger(picks[a.id]);
+ quiz($('#casequestion'),a.ask,a.opts,a.ok,a.fb,picks[a.id],j=>{picks[a.id]=j;$('#readmore').hidden=false});
  $('#casequestion').prepend(el('p','notch',''));
  $('#casequestion .notch').id='pausenote';$('#pausenote').setAttribute('role','status');
  const re=b('Continue film →',()=>{},'primary');re.id='caseResume';re.hidden=true;re.style.marginTop='12px';$('#casequestion').append(re);
